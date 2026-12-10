@@ -529,17 +529,34 @@ public class JavaOpenSCADImpl implements JavaOpenSCAD
 	private BoundingBox calculateBoundingBox(OpenSCADGeometry3D geometry)
 	{
 		STL stl;
+		Path stlFile = null;
 		try
 		{
-			String fileName = System.getProperty("java.io.tmpdir").replace('\\', '/')
-				+ "tmpMinMax.stl";
+			// A fresh temp file per call: java.io.tmpdir has no trailing separator
+			// on Linux and macOS ("/tmp"), so appending a name gave "/tmptmpMinMax.stl",
+			// and one fixed name would also collide between JVMs running at once.
+			stlFile = Files.createTempFile("javaopenscad-minmax-", ".stl");
+			String fileName = stlFile.toString().replace('\\', '/');
 			saveSTL(fileName, geometry);
 			stl = STL.load(fileName);
-			Files.delete(Paths.get(fileName));
 		}
 		catch (IOException e)
 		{
 			throw new RuntimeException(e);
+		}
+		finally
+		{
+			if(stlFile != null)
+			{
+				try
+				{
+					Files.deleteIfExists(stlFile);
+				}
+				catch (IOException ignored)
+				{
+					// best effort: the file is in the temp folder
+				}
+			}
 		}
 		STLVector3D min = stl.getMin();
 		STLVector3D max = stl.getMax();
