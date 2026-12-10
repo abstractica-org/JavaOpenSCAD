@@ -1,0 +1,9 @@
+JavaOpenSCAD
+Copyright 2022-2026 Tog Grundtvig
+
+This product includes third-party work:
+
+- JetBrains Mono Bold (https://github.com/JetBrains/JetBrainsMono), Copyright 2020
+  The JetBrains Mono Project Authors, SIL Open Font License 1.1.
+  File: src/test/resources/fonts/JetBrainsMono-Bold.ttf (test resource only).
+  Licence text: src/test/resources/fonts/OFL.txt
