@@ -38,3 +38,9 @@ The test font in `src/test/resources/fonts/` is JetBrains Mono Bold, SIL Open Fo
 - [Knowledge tree](knowledge/)
 - [Open decisions](decisions/)
 - [For AI sessions](CLAUDE.md)
+
+## Licence
+
+Apache License 2.0 — see LICENSE. Copyright 2022-2026 Tog Grundtvig.
+
+- Contains the font JetBrains Mono Bold (SIL OFL 1.1) as a test resource; licence text in `src/test/resources/fonts/OFL.txt`.
