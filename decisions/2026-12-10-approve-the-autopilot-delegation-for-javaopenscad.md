@@ -1,10 +1,11 @@
 ---
 id: 2026-12-10-approve-the-autopilot-delegation-for-javaopenscad
 title: Approve the autopilot delegation for javaopenscad
-status: proposed
+status: ruled
 stakes: medium
 confidence: 80
 opened: 2026-12-10
+ruled: 2026-12-10
 repo: javaopenscad
 by: 86265b00
 recommends: approve-as-drafted
@@ -83,3 +84,7 @@ Approve as drafted (confidence 80). The work it allows is the start every option
 ## If nothing is decided
 
 javaopenscad stays parked: no driven run touches it, and the plan for the JavaCSG family waits at this library.
+
+## Ruling
+
+**Approve as drafted** (`approve-as-drafted`). Tog, 2026-12-10, from the project pages.
