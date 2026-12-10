@@ -6,7 +6,7 @@
 
     <groupId>org.abstractica</groupId>
     <artifactId>JavaOpenSCAD</artifactId>
-    <version>1.0.0</version>
+    <version>0.6.1</version>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -29,7 +29,7 @@
             <groupId>com.github.abstractica-org</groupId>
             <artifactId>CmdLine</artifactId>
             <!--suppress MavenModelInspection -->
-            <version>v0.1.0</version>
+            <version>v0.1.1</version>
         </dependency>
         <dependency>
             <groupId>com.github.abstractica-org</groupId>
