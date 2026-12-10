@@ -28,7 +28,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -36,6 +38,7 @@ public class JavaOpenSCADImpl implements JavaOpenSCAD
 {
 	private final String moduleCacheDirectoryName;
 	private final Map<Integer, AGeometry> uniqueModules;
+	private final LinkedHashSet<String> fontFiles = new LinkedHashSet<>();
 
 	public JavaOpenSCADImpl(boolean useCache)
 	{
@@ -192,6 +195,28 @@ public class JavaOpenSCADImpl implements JavaOpenSCAD
 	public OpenSCADGeometry2DFrom2D offsetRound2D(double radius, int angularResolution)
 	{
 		return new OffsetRound2DImpl(radius, angularResolution);
+	}
+
+	@Override
+	public void registerFontFile(String fileName)
+	{
+		Path path = Paths.get(fileName).toAbsolutePath().normalize();
+		if(!Files.isRegularFile(path))
+		{
+			throw new IllegalArgumentException("Font file not found: " + path);
+		}
+		String absoluteFileName = path.toString().replace("\\", "/");
+		if(absoluteFileName.indexOf('>') >= 0 || absoluteFileName.indexOf('\n') >= 0 || absoluteFileName.indexOf('\r') >= 0)
+		{
+			throw new IllegalArgumentException("Font file path cannot be written in an OpenSCAD use statement: " + absoluteFileName);
+		}
+		fontFiles.add(absoluteFileName);
+	}
+
+	@Override
+	public List<String> registeredFontFiles()
+	{
+		return Collections.unmodifiableList(new ArrayList<>(fontFiles));
 	}
 
 	@Override
@@ -476,6 +501,11 @@ public class JavaOpenSCADImpl implements JavaOpenSCAD
 				"    ",
 				"{", "}",
 				"(", ", ", ")"  );
+		// Font files first: OpenSCAD registers a font named in a use statement
+		for(String fontFile : fontFiles)
+		{
+			cb.println("use <" + fontFile + ">");
+		}
 		generate(cb,(AGeometry) geometry);
 		java.nio.file.Path parentDir = path.getParent();
 

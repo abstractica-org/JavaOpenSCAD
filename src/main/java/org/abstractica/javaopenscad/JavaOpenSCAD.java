@@ -10,6 +10,7 @@ import org.abstractica.javaopenscad.intf.text.OpenSCADTextFont;
 import org.abstractica.javaopenscad.intf.text.OpenSCADTextSize;
 
 import java.io.IOException;
+import java.util.List;
 
 public interface JavaOpenSCAD
 {
@@ -38,6 +39,20 @@ public interface JavaOpenSCAD
 	OpenSCADGeometry2DFrom2D offsetRound2D(double radius, int angularResolution);
 
 	//Text
+	/**
+	 * Registers a font file (TTF/OTF) so OpenSCAD can use that exact font without it being
+	 * installed on the machine. Every script this instance generates afterwards starts with
+	 * {@code use <absolute/path/to/font.ttf>}, which makes the font's family available to
+	 * {@code text(...)}; select it with {@link #textFont} by its family and style name
+	 * (e.g. "JetBrains Mono", "Bold"). Registering the same file twice has no effect.
+	 * Modules cached before the registration are not regenerated.
+	 *
+	 * @param fileName path to an existing font file; it is made absolute, with forward slashes
+	 * @throws IllegalArgumentException if the file does not exist or its path cannot be written in a {@code use} statement
+	 */
+	void registerFontFile(String fileName);
+	/** The registered font files, absolute with forward slashes, in registration order. */
+	List<String> registeredFontFiles();
 	OpenSCADTextFont textFont(String fontName, String fontStyle, String language, String script);
 	OpenSCADTextSize textSize(double size, double spacing);
 	OpenSCADTextAlignment textAlignment(Direction direction, Horizontal horizontal, Vertical vertical);
